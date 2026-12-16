@@ -8,15 +8,18 @@
   <link rel="stylesheet" href="assets/css/academicons.min.css">
   <style>
     :root {
-      --ink: #14213d;
-      --ink-soft: #40506d;
-      --paper: #f7f5ef;
+      --ink: #16181d;
+      --ink-soft: #474b55;
+      --paper: #f8f7f2;
       --card: #ffffff;
-      --accent: #b45309;
-      --accent-dark: #873f08;
-      --accent-pale: #fff3df;
-      --line: #dedbd1;
-      --navy-pale: #e9eef6;
+      --accent: #0b7d8a;
+      --accent-dark: #085c66;
+      --accent-pale: #dcf1f3;
+      --line: #e2e0d8;
+      --navy-pale: #eceef2;
+      --glow: rgba(11, 125, 138, 0.07);
+      --nav-bg: rgba(248, 247, 242, 0.93);
+      --hover-line: #0b7d8a;
       --shadow: 0 18px 50px rgba(20, 33, 61, 0.09);
       --max-width: 1120px;
     }
@@ -33,7 +36,7 @@
       margin: 0;
       color: var(--ink);
       background:
-        radial-gradient(circle at 8% 10%, rgba(180, 83, 9, 0.07), transparent 30rem),
+        radial-gradient(circle at 8% 10%, var(--glow), transparent 30rem),
         var(--paper);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.65;
@@ -73,8 +76,8 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(247, 245, 239, 0.93);
-      border-bottom: 1px solid rgba(222, 219, 209, 0.9);
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--line);
       backdrop-filter: blur(14px);
     }
 
@@ -123,10 +126,10 @@
 
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 270px;
+      grid-template-columns: minmax(0, 1fr) 190px;
       column-gap: clamp(2rem, 4vw, 3.5rem);
       row-gap: 0.75rem;
-      align-items: center;
+      align-items: start;
     }
 
     .eyebrow {
@@ -183,7 +186,7 @@
 
     .button:hover {
       transform: translateY(-2px);
-      border-color: #c9a57f;
+      border-color: var(--hover-line);
       color: var(--accent-dark);
       box-shadow: 0 9px 22px rgba(20, 33, 61, 0.1);
     }
@@ -204,8 +207,8 @@
 
     .button--primary:hover {
       color: white;
-      background: #243556;
-      border-color: #243556;
+      background: #2c313b;
+      border-color: #2c313b;
     }
 
     .contact-label {
@@ -213,18 +216,9 @@
     }
 
     .portrait-wrap {
-      position: relative;
-      max-width: 270px;
+      width: 190px;
       justify-self: end;
-    }
-
-    .portrait-wrap::before {
-      content: "";
-      position: absolute;
-      inset: -1.1rem 1.3rem 1.1rem -1.1rem;
-      z-index: -1;
-      border: 1px solid #d7b68f;
-      border-radius: 44% 56% 46% 54% / 55% 42% 58% 45%;
+      align-self: start;
     }
 
     .portrait {
@@ -233,8 +227,9 @@
       aspect-ratio: 4 / 5;
       object-fit: cover;
       object-position: center top;
-      border-radius: 44% 56% 46% 54% / 55% 42% 58% 45%;
-      box-shadow: var(--shadow);
+      border-radius: 0.5rem;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(20, 33, 61, 0.08);
     }
 
     .section {
@@ -423,7 +418,7 @@
 
     .publication:hover {
       transform: translateY(-2px);
-      border-color: #d0b291;
+      border-color: var(--hover-line);
       box-shadow: 0 12px 30px rgba(20, 33, 61, 0.07);
     }
 
@@ -462,8 +457,8 @@
 
     .status {
       padding: 0.16rem 0.5rem;
-      color: var(--accent-dark);
-      background: var(--accent-pale);
+      color: #4d5f66;
+      background: #e4eaeb;
       border-radius: 999px;
       font-size: 0.72rem;
       letter-spacing: 0.02em;
@@ -477,15 +472,6 @@
 
     .publication--with-media {
       grid-template-columns: 3rem minmax(0, 1fr) var(--publication-media-width, 16rem);
-    }
-
-    .publication--featured {
-      padding: 1.5rem;
-      border-color: #d0b291;
-    }
-
-    .publication--featured:hover {
-      transform: none;
     }
 
     .publication-media {
@@ -507,6 +493,12 @@
     .publication-media video.video--figure {
       aspect-ratio: 640 / 472;
       object-fit: contain;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .publication-media video.video--light {
       background: #ffffff;
       border: 1px solid var(--line);
       box-shadow: none;
@@ -563,7 +555,7 @@
 
     .project-card:hover {
       transform: translateY(-2px);
-      border-color: #d0b291;
+      border-color: var(--hover-line);
       box-shadow: 0 12px 30px rgba(20, 33, 61, 0.07);
     }
 
@@ -575,8 +567,33 @@
       background: #0d1424;
     }
 
+    .project-media-link {
+      position: relative;
+      display: block;
+    }
+
+    .project-media-link::after {
+      content: "▶";
+      position: absolute;
+      right: 0.6rem;
+      bottom: 0.6rem;
+      display: grid;
+      place-items: center;
+      width: 2.1rem;
+      height: 2.1rem;
+      padding-left: 0.12rem;
+      color: white;
+      background: rgba(13, 20, 36, 0.72);
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
     .project-copy {
       padding: 1rem;
+    }
+
+    .project-copy .pub-link {
+      white-space: nowrap;
     }
 
     .project-copy p {
@@ -640,8 +657,8 @@
       padding: clamp(2rem, 6vw, 4rem);
       text-align: center;
       background:
-        linear-gradient(135deg, rgba(233, 238, 246, 0.75), rgba(255, 243, 223, 0.72));
-      border: 1px dashed #c7b79f;
+        linear-gradient(135deg, var(--navy-pale), var(--accent-pale));
+      border: 1px dashed var(--hover-line);
       border-radius: 1rem;
     }
 
@@ -697,7 +714,7 @@
       }
 
       .portrait-wrap {
-        width: min(54vw, 247.5px);
+        width: min(40vw, 170px);
         justify-self: start;
         grid-row: 1;
       }
@@ -915,7 +932,25 @@
         </ul>
 
         <div class="publication-list">
-          <article class="publication publication--with-media publication--featured" style="--publication-media-width: 19.2rem;">
+          <article class="publication publication--with-media" style="--publication-media-width: 19.2rem;">
+            <div>
+              <h3>World-Model-Based System Identification and Adaptive Humanoid Control</h3>
+              <p class="authors"><strong>Wenxi Chen</strong>, Vittorio Pastore, Alessandro Roncone, Mac Schwager</p>
+              <p class="venue"><span class="status">Under Review</span></p>
+              <div class="pub-actions">
+                <a class="pub-link" href="https://wenxichen2746.github.io/WMsysID/" target="_blank" rel="noopener noreferrer">Project page ↗</a>
+                <a class="pub-link" href="https://youtu.be/DIWCU_jtLYs" target="_blank" rel="noopener noreferrer">Video ↗</a>
+              </div>
+            </div>
+            <div class="publication-media">
+              <video class="video--light" autoplay muted loop playsinline preload="metadata" aria-label="WMsysID: the world-model prediction drifts from the simulated humanoid with a wrong dynamics guess, then matches it after the dynamics parameters are fitted">
+                <source src="videos/wmsysid_preview_17s.mp4" type="video/mp4">
+                Your browser does not support embedded video.
+              </video>
+            </div>
+          </article>
+
+          <article class="publication publication--with-media" style="--publication-media-width: 19.2rem;">
             <div>
               <h3>DREAM-Chunk: Test-time Scaling of Action Chunking with World Model for Stochastic Dynamics</h3>
               <p class="authors"><strong>Wenxi Chen</strong>, Kaidi Zhang, Chi Lin, Zhiyuan Zhang, Yu She, Yuejiang Liu, Raymond A. Yeh, Shaoshuai Mou, Yan Gu</p>
@@ -1060,12 +1095,22 @@
 
         <div class="project-grid">
           <article class="project-card">
+            <a class="project-media-link" href="https://www.youtube.com/watch?v=8eVLoPifMk0" target="_blank" rel="noopener noreferrer" aria-label="Watch the humanoid robot video on YouTube">
+              <img class="project-media" src="https://i.ytimg.com/vi/8eVLoPifMk0/maxresdefault.jpg" alt="Prototype humanoid robot at Foundation Robotics" loading="lazy">
+            </a>
+            <div class="project-copy">
+              <p><span class="status status--year">2026</span>Helped bring up a new prototype humanoid robot during my research internship. <a class="pub-link" href="https://www.youtube.com/watch?v=8eVLoPifMk0" target="_blank" rel="noopener noreferrer">Video ↗</a></p>
+              <span class="project-place">Foundation Robotics</span>
+            </div>
+          </article>
+
+          <article class="project-card">
             <video class="project-media" autoplay muted loop playsinline preload="metadata" aria-label="Humanoid robot learning from human demonstration">
               <source src="videos/proj0_humanoid_demonstration.mp4" type="video/mp4">
               Your browser does not support embedded video.
             </video>
             <div class="project-copy">
-              <p><span class="status">Ongoing</span>Using human demonstrations to train humanoid robots.</p>
+              <p><span class="status status--year">2026</span>Using human demonstrations to train humanoid robots.</p>
               <span class="project-place">Purdue University</span>
             </div>
           </article>
