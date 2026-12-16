@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Wenxi Chen — PhD student in robotics, robot learning, and embodied AI at Purdue University.">
+  <meta name="description" content="Wenxi Chen — PhD candidate in robotics, robot learning, and embodied AI at Purdue University.">
   <title>Wenxi Chen | Robotics Researcher</title>
   <link rel="stylesheet" href="assets/css/academicons.min.css">
   <style>
@@ -373,6 +373,9 @@
       margin: 0;
       padding: 0;
       list-style: none;
+    }
+
+    .news-card {
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 1rem;
@@ -401,6 +404,66 @@
 
     .news-item p {
       margin: 0;
+    }
+
+    .news-archive {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition: grid-template-rows 280ms ease, visibility 280ms;
+    }
+
+    .news-archive.is-open {
+      grid-template-rows: 1fr;
+      visibility: visible;
+    }
+
+    .news-archive .news-list {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .news-archive .news-item:first-child {
+      border-top: 1px solid var(--line);
+    }
+
+    .news-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      width: 100%;
+      padding: 0.85rem 1.5rem;
+      border: 0;
+      border-top: 1px solid var(--line);
+      border-radius: 0 0 1rem 1rem;
+      color: var(--accent);
+      background: transparent;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .news-toggle:hover {
+      color: var(--accent-dark);
+      background: var(--accent-pale);
+    }
+
+    .news-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .news-toggle svg {
+      width: 1.05rem;
+      height: 1.05rem;
+      transition: transform 280ms ease;
+    }
+
+    .news-toggle[aria-expanded="true"] svg {
+      transform: rotate(180deg);
     }
 
     .publication {
@@ -825,7 +888,7 @@
       <div>
         <div class="hero-role">
           <p>
-            I am a Ph.D. student at Purdue University, where my research focuses on robot learning. I earned
+            I am a Ph.D. candidate at Purdue University, where my research focuses on robot learning. I earned
             my M.S. in Mechanical Engineering from Columbia University in 2022, with a concentration in
             robotics and control. Before that, I received my bachelor’s degree in Aircraft Engineering from
             Huazhong University of Science and Technology.
@@ -885,31 +948,49 @@
           </div>
         </div>
 
-        <ul class="news-list">
-          <li class="news-item">
-            <time class="news-date" datetime="2026-09">Sep 2026</time>
-            <p>The position paper on action chunking I led has been accepted to <strong>NeurIPS 2026</strong>. See the <a href="missing-pieces/">project page</a>.</p>
-          </li>
-          <li class="news-item">
-            <time class="news-date" datetime="2026-08">Aug 2026</time>
-            <p>I will join <strong>Foundation Robotics</strong> in San Francisco, CA, this fall as a research intern.</p>
-          </li>
-          <li class="news-item">
-            <time class="news-date" datetime="2026-07">Jul 2026</time>
-            <p>
-              Our IROS 2026 workshop on
-              <a href="https://iros-2026-athletic-humanoid.github.io/workshop/" target="_blank" rel="noopener noreferrer"><strong>AthleticHumanoid</strong></a>
-              is calling for paper submissions!
-            </p>
-          </li>
-          <li class="news-item">
-            <time class="news-date" datetime="2026-07">Jun 2026</time>
-            <p>
-              I was selected to give a lightning talk at the Midwest Machine Learning Symposium, presenting
-              our recent position paper accepted at ICML 2026.
-            </p>
-          </li>
-        </ul>
+        <div class="news-card">
+          <ul class="news-list">
+            <li class="news-item">
+              <time class="news-date" datetime="2026-11">Nov 2026</time>
+              <p>I have passed the preliminary exam for my Ph.D. study at <strong>Purdue University</strong>.</p>
+            </li>
+            <li class="news-item">
+              <time class="news-date" datetime="2026-09">Sep 2026</time>
+              <p>The position paper on action chunking I led has been accepted to <strong>NeurIPS 2026</strong>. See the <a href="missing-pieces/">project page</a>.</p>
+            </li>
+          </ul>
+
+          <div class="news-archive" id="news-archive">
+            <ul class="news-list">
+              <li class="news-item">
+                <time class="news-date" datetime="2026-08">Aug 2026</time>
+                <p>I will join <strong>Foundation Robotics</strong> in San Francisco, CA, this fall as a research intern.</p>
+              </li>
+              <li class="news-item">
+                <time class="news-date" datetime="2026-07">Jul 2026</time>
+                <p>
+                  Our IROS 2026 workshop on
+                  <a href="https://iros-2026-athletic-humanoid.github.io/workshop/" target="_blank" rel="noopener noreferrer"><strong>AthleticHumanoid</strong></a>
+                  is calling for paper submissions!
+                </p>
+              </li>
+              <li class="news-item">
+                <time class="news-date" datetime="2026-07">Jun 2026</time>
+                <p>
+                  I was selected to give a lightning talk at the Midwest Machine Learning Symposium, presenting
+                  our recent position paper accepted at ICML 2026.
+                </p>
+              </li>
+            </ul>
+          </div>
+
+          <button class="news-toggle" type="button" aria-expanded="false" aria-controls="news-archive">
+            <span class="news-toggle-label">Show earlier news</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -991,7 +1072,7 @@
               <p class="venue">NeurIPS 2026 Position Paper <span class="status status--accepted">Accepted</span></p>
               <div class="pub-actions">
                 <a class="pub-link" href="https://openreview.net/forum?id=5qqjBkZMmL" target="_blank" rel="noopener noreferrer">Paper ↗</a>
-                <a class="pub-link" href="missing-pieces/">Project page →</a>
+                <a class="pub-link" href="missing-pieces/">Project page ↗</a>
               </div>
             </div>
             <div class="publication-media">
@@ -1193,6 +1274,13 @@
   </footer>
 
   <script>
+    const newsToggle = document.querySelector(".news-toggle");
+    newsToggle.addEventListener("click", () => {
+      const open = document.getElementById("news-archive").classList.toggle("is-open");
+      newsToggle.setAttribute("aria-expanded", String(open));
+      newsToggle.querySelector(".news-toggle-label").textContent = open ? "Show less" : "Show earlier news";
+    });
+
     document.getElementById("current-year").textContent = new Date().getFullYear();
   </script>
 </body>
